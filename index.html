@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link
+  href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+  rel="stylesheet"
+/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"><i class="ri-dashboard-fill"></i></span>
+    <span class="brand-name">Productivity Dashboard</span>
+  </div>
+  <div class="widgets">
+    <div class="widget clock">
+      <span id="clock-time">--:--</span>
+      <span id="clock-date">loading date</span>
+    </div>
+    <div class="widget weather">
+      <span id="weather-temp">--°</span>
+      <span id="weather-desc">finding weather</span>
+    </div>
+    <button id="theme-toggle" title="switch theme">
+      <span id="theme-icon"><i class="ri-palette-fill"></i></span>
+    </button>
+  </div>
+</header>
+
+<main id="dashboard" class="board">
+  <div class="card" data-target="todo" style="--tilt:-2deg">
+    <span class="pin"></span>
+    <span class="card-label">tasks</span>
+    <h2>Todo List</h2>
+    <p>Everything you need to get through today.</p>
+  </div>
+
+  <div class="card" data-target="planner" style="--tilt:1.5deg">
+    <span class="pin"></span>
+    <span class="card-label">schedule</span>
+    <h2>Daily Planner</h2>
+    <p>Lay your hours out, hour by hour.</p>
+  </div>
+
+  <div class="card" data-target="goals" style="--tilt:-1deg">
+    <span class="pin"></span>
+    <span class="card-label">progress</span>
+    <h2>Daily Goals</h2>
+    <p>The few things that would make today count.</p>
+  </div>
+
+  <div class="card" data-target="pomodoro" style="--tilt:2deg">
+    <span class="pin"></span>
+    <span class="card-label">focus</span>
+    <h2>Pomodoro Timer</h2>
+    <p>Work in short, honest bursts.</p>
+  </div>
+
+  <div class="card" data-target="motivation" style="--tilt:-2.5deg">
+    <span class="pin"></span>
+    <span class="card-label">nudge</span>
+    <h2>Motivation</h2>
+    <p>A line to carry with you.</p>
+  </div>
+</main>
+
+<section id="view-todo" class="view">
+  <button class="back" data-close><i class="ri-arrow-go-back-line"></i></button>
+  <h2>Todo List</h2>
+  <form id="todo-form" class="row">
+    <input id="todo-input" placeholder="What needs doing?" autocomplete="off">
+    <button type="submit">Add</button>
+  </form>
+  <ul id="todo-list" class="tasklist"></ul>
+</section>
+
+<section id="view-planner" class="view">
+  <button class="back" data-close><i class="ri-arrow-go-back-line"></i></button>
+  <h2>Daily Planner</h2>
+  <p class="hint">Type into an hour to fill it in. It saves as you go.</p>
+  <div id="planner-slots" class="slots"></div>
+</section>
+
+<section id="view-goals" class="view">
+  <button class="back" data-close><i class="ri-arrow-go-back-line"></i></button>
+  <h2>Daily Goals</h2>
+  <form id="goal-form" class="row">
+    <input id="goal-input" placeholder="Set a goal for today" autocomplete="off">
+    <button type="submit">Add</button>
+  </form>
+  <p id="goal-progress" class="progress">0 of 0 done</p>
+  <ul id="goal-list" class="tasklist"></ul>
+</section>
+
+<section id="view-pomodoro" class="view">
+  <button class="back" data-close><i class="ri-arrow-go-back-line"></i></button>
+  <h2>Pomodoro Timer</h2>
+  <p id="pomodoro-label" class="session-label">Work Session</p>
+  <div id="pomodoro-time" class="time-display">25:00</div>
+  <div class="row center">
+    <button id="pomodoro-start">Start</button>
+    <button id="pomodoro-pause">Pause</button>
+    <button id="pomodoro-reset">Reset</button>
+  </div>
+</section>
+
+<section id="view-motivation" class="view">
+  <button class="back" data-close><i class="ri-arrow-go-back-line"></i></button>
+  <h2>Motivation</h2>
+  <blockquote id="quote-text">Loading a thought for you...</blockquote>
+  <p id="quote-author"></p>
+  <button id="quote-new">New quote</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
